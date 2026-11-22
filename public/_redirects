@@ -1,0 +1,3 @@
+# Cloudflare Pages already serves /index.html as the SPA fallback for unknown
+# paths. Explicit 200 rewrites to /index.html caused GET /signup, /signin,
+# /login, and /verify to return 308 to /. Keep this file rule-free.
