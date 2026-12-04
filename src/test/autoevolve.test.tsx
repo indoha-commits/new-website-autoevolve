@@ -53,8 +53,6 @@ describe("AutoEvolve homepage interactions", () => {
     expect(document.querySelector('.hero-actions a[href="#workspace"]')?.textContent).toMatch(
       /Explore product/,
     );
-    expect(document.querySelector(".specimen-frame img")?.getAttribute("src")).toContain("home.webp");
-    expect(document.querySelector(".specimen-frame picture source")?.getAttribute("srcset")).toContain("home-mobile.webp");
     expect(text()).toMatch(/Product preview, sample data/);
     // No decorative live-status indicators may remain in the marketing UI.
     expect(document.querySelector(".status-dot")).toBeNull();
@@ -64,31 +62,24 @@ describe("AutoEvolve homepage interactions", () => {
     expect(text()).not.toMatch(/One connected view/);
   });
 
-  it("keeps the Home expansion control outside the product image", () => {
+  it("shows the Home preview video with playback controls", () => {
     mount();
-    expect(document.querySelector(".specimen-frame .specimen-expand")).toBeNull();
-    const expand = document.querySelector(".specimen-caption .specimen-expand");
-    expect(expand?.textContent).toContain("Open full size");
-    expect(expand?.getAttribute("aria-label")).toBe("Open the Home view full size");
+    const video = document.querySelector<HTMLVideoElement>(".specimen-frame video");
+    expect(video?.getAttribute("src")).toContain("homepage.mp4");
+    expect(video?.controls).toBe(true);
+    expect(video?.playsInline).toBe(true);
     expect(document.querySelector('.specimen-caption a[href="#workspace"]')).not.toBeNull();
-    click(expand);
-    expect(document.querySelector('[role="dialog"] img')).not.toBeNull();
   });
 
-  it("lets visitors inspect evidence, preparation and authorization without triggering a live action", () => {
+  it("explains founder control in three text sections", () => {
     mount();
-    const group = document.querySelector('[aria-label="Founder control preview"]');
-    const buttons = Array.from(group?.querySelectorAll("button") ?? []);
-    expect(buttons.map((button) => button.textContent)).toEqual(["Evidence", "Preparation", "Authorization"]);
-    expect(buttons[2]?.getAttribute("aria-pressed")).toBe("true");
-    click(buttons[0]);
-    expect(buttons[0]?.getAttribute("aria-pressed")).toBe("true");
-    expect(document.querySelector(".control-image img")?.getAttribute("src")).toContain("research-evidence.webp");
-    click(buttons[1]);
-    expect(document.querySelector(".control-image img")?.getAttribute("src")).toContain("outreach-message.webp");
-    click(buttons[2]);
-    expect(document.querySelector(".control-image img")?.getAttribute("src")).toContain("workflow-governance.webp");
-    expect(document.querySelector(".control-visual figcaption")?.textContent).toContain("Sample data");
+    const section = document.getElementById("record");
+    expect([...section!.querySelectorAll("h3")].map((heading) => heading.textContent)).toEqual([
+      "Know what is established",
+      "Choose when to communicate",
+      "Review the execution boundary",
+    ]);
+    expect(section?.querySelector("picture, img, video")).toBeNull();
   });
 
   it("keeps every in-page navigation target reachable", () => {
@@ -135,7 +126,7 @@ describe("AutoEvolve homepage interactions", () => {
     expect(panel).not.toBeNull();
     expect(toggle?.getAttribute("aria-expanded")).toBe("true");
     const links = panel?.querySelectorAll("a") ?? [];
-    expect(links.length).toBe(9);
+    expect(links.length).toBe(8);
     expect(panel?.querySelector('a[href="/signup"]')).not.toBeNull();
     // Icon + label rows, like the workspace's navigation list.
     expect(panel?.querySelectorAll("a svg").length).toBeGreaterThanOrEqual(5);
@@ -165,10 +156,10 @@ describe("AutoEvolve homepage interactions", () => {
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
   });
 
-  it("consolidates the journey into a single four-view gallery and retains legacy anchors", () => {
+  it("consolidates the journey into a single three-view gallery and retains legacy anchors", () => {
     mount();
     expect(text()).toMatch(/From your ideal customer to your next sales conversation/);
-    expect(document.querySelectorAll(".product-tabs [role=tab]")).toHaveLength(4);
+    expect(document.querySelectorAll(".product-tabs [role=tab]")).toHaveLength(3);
     expect(document.querySelector(".transition-steps")).toBeNull();
     expect(document.querySelector(".benefit-strip")).toBeNull();
     expect(document.querySelector(".stage-list")).toBeNull();
@@ -184,7 +175,7 @@ describe("AutoEvolve homepage interactions", () => {
     click(toggle);
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
     const links = document.querySelectorAll("#product-navigation a");
-    expect(links).toHaveLength(4);
+    expect(links).toHaveLength(3);
     click(links[2]);
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
     expect(document.getElementById("tab-2")?.getAttribute("aria-selected")).toBe("true");
@@ -197,8 +188,7 @@ describe("AutoEvolve homepage interactions", () => {
 
   it("connects the consolidated gallery and mobile product links to existing views", () => {
     mount();
-    click(document.querySelector("#tab-3"));
-    expect(document.getElementById("tab-3")?.getAttribute("aria-selected")).toBe("true");
+    expect(document.querySelector("#tab-3")).toBeNull();
     click(document.querySelector(".mobile-menu"));
     click(document.querySelectorAll(".mobile-product-links a")[1]);
     expect(document.getElementById("mobile-navigation")).toBeNull();
@@ -207,33 +197,33 @@ describe("AutoEvolve homepage interactions", () => {
 
   it("provides real contextual CTAs without replacing product previews", () => {
     mount();
-    for (let index = 0; index < 4; index++) {
+    for (let index = 0; index < 3; index++) {
       click(document.getElementById(`tab-${index}`));
       const panel = document.getElementById("product-panel");
       expect(panel?.querySelector('.product-action[href="/signup"]')?.textContent).toContain("Start free");
       expect(panel?.querySelector(".visual-kicker svg")).not.toBeNull();
-      expect(panel?.querySelector(".workspace-specimen img")).not.toBeNull();
+      expect(panel?.querySelector(".workspace-specimen :is(img, video)")).not.toBeNull();
     }
-    const editorial = document.querySelectorAll(".feature-copy .product-action");
+    const editorial = document.querySelectorAll(".feature-card .product-action");
     expect(editorial).toHaveLength(2);
     click(editorial[0]);
     expect(document.getElementById("tab-1")?.getAttribute("aria-selected")).toBe("true");
     click(editorial[1]);
     expect(document.getElementById("tab-0")?.getAttribute("aria-selected")).toBe("true");
     click(document.querySelector(".control-action"));
-    expect(document.getElementById("tab-3")?.getAttribute("aria-selected")).toBe("true");
+    expect(document.getElementById("tab-2")?.getAttribute("aria-selected")).toBe("true");
   });
 
-  it("switches product tabs with pointer and keyboard and keeps alt text meaningful", () => {
+  it("switches product tabs with pointer and keyboard and labels the videos", () => {
     mount();
     const tabs = [...document.querySelectorAll('[role="tab"]')];
-    expect(tabs).toHaveLength(4);
+    expect(tabs.map((tab) => tab.textContent)).toEqual(["Commercial", "Companies", "Outreach"]);
 
     click(document.querySelector('[role="tab"]'));
     expect(document.querySelector('[role="tabpanel"]')?.textContent).toMatch(/Choose your target accounts/);
-    const commercialImg = document.querySelector('[role="tabpanel"] img');
-    expect(commercialImg?.getAttribute("src")).toContain("commercial");
-    expect(commercialImg?.getAttribute("alt")).toMatch(/Commercial workspace/i);
+    const commercialVideo = document.querySelector('[role="tabpanel"] video');
+    expect(commercialVideo?.getAttribute("src")).toContain("commercial-video.mp4");
+    expect(commercialVideo?.getAttribute("aria-label")).toMatch(/Commercial workspace/i);
 
     const commercialTab = [...document.querySelectorAll('[role="tab"]')].find((t) =>
       t.textContent?.includes("Commercial"),
@@ -247,23 +237,29 @@ describe("AutoEvolve homepage interactions", () => {
       t.textContent?.includes("Companies"),
     );
     expect(companiesTab?.getAttribute("aria-selected")).toBe("true");
-    const companiesImg = document.querySelector('[role="tabpanel"] img');
-    expect(companiesImg?.getAttribute("src")).toContain("research-evidence");
+    const companiesVideo = document.querySelector('[role="tabpanel"] video');
+    expect(companiesVideo?.getAttribute("src")).toContain("outreach-vid.mp4");
+    expect(companiesVideo?.getAttribute("aria-label")).toBe("Company research preview");
   });
 
-  it("shows distinct source-rendered product details and mobile assets in every gallery view", () => {
+  it("shows workspace videos with native controls and keeps the draft review responsive", () => {
     mount();
-    const expected = ["commercial-icp", "research-evidence", "outreach-message", "workflow-proposal"];
-    expected.forEach((asset, index) => {
+    ["commercial-video.mp4", "outreach-vid.mp4"].forEach((asset, index) => {
       click(document.getElementById(`tab-${index}`));
       const panel = document.getElementById("product-panel");
-      expect(panel?.querySelector("picture img")?.getAttribute("src")).toContain(asset);
-      expect(panel?.querySelector("picture source")?.getAttribute("srcset")).toContain(`${asset}-mobile`);
+      const video = panel?.querySelector("video");
+      expect(video?.getAttribute("src")).toContain(asset);
+      expect(video?.controls).toBe(true);
+      expect(video?.playsInline).toBe(true);
       expect(panel?.querySelector("figcaption")?.textContent).toContain("Sample data");
     });
+    click(document.getElementById("tab-2"));
+    const panel = document.getElementById("product-panel");
+    expect(panel?.querySelector("picture img")?.getAttribute("src")).toContain("outreach-message");
+    expect(panel?.querySelector("picture source")?.getAttribute("srcset")).toContain("outreach-message-mobile");
   });
 
-  it("lets visitors inspect the real shortlist without adding a fifth gallery tab", () => {
+  it("lets visitors inspect the real shortlist within the Commercial tab", () => {
     mount();
     const group = document.querySelector('[aria-label="Commercial preview"]');
     const buttons = group?.querySelectorAll("button");
@@ -272,9 +268,9 @@ describe("AutoEvolve homepage interactions", () => {
     expect(buttons?.[1]?.getAttribute("aria-pressed")).toBe("true");
     expect(document.querySelector('[role="tabpanel"] img')?.getAttribute("src")).toContain("commercial-selection");
     expect(document.querySelector('[role="tabpanel"] h3')?.textContent).toContain("five priorities");
-    expect(document.querySelectorAll('.product-tabs [role="tab"]')).toHaveLength(4);
+    expect(document.querySelectorAll('.product-tabs [role="tab"]')).toHaveLength(3);
     click(buttons?.[0]);
-    expect(document.querySelector('[role="tabpanel"] img')?.getAttribute("src")).toContain("commercial-icp");
+    expect(document.querySelector('[role="tabpanel"] video')?.getAttribute("src")).toContain("commercial-video.mp4");
   });
 
   it("switches between draft review and the recorded reply inbox without adding another main tab", () => {
@@ -285,37 +281,29 @@ describe("AutoEvolve homepage interactions", () => {
     expect(buttons?.[0]?.getAttribute("aria-pressed")).toBe("true");
     click(buttons?.[1]);
     expect(buttons?.[1]?.getAttribute("aria-pressed")).toBe("true");
-    expect(document.querySelector('[role="tabpanel"] img')?.getAttribute("src")).toContain("outreach-replies");
+    expect(document.querySelector('[role="tabpanel"] video')?.getAttribute("src")).toContain("outreach-vid.mp4");
     expect(document.querySelector('[role="tabpanel"] h3')?.textContent).toContain("Turn a reply");
-    expect(document.querySelectorAll('.product-tabs [role="tab"]')).toHaveLength(4);
+    expect(document.querySelectorAll('.product-tabs [role="tab"]')).toHaveLength(3);
     click(buttons?.[0]);
     expect(document.querySelector('[role="tabpanel"] img')?.getAttribute("src")).toContain("outreach-message");
   });
 
-  it("shows benchmark and outcome examples with distinct sample-data captions and real assets", () => {
+  it("shows buyer and benchmark guidance as text", () => {
     mount();
-    const group = document.querySelector('[aria-label="Score preview"]');
-    const buttons = group?.querySelectorAll("button");
-    const score = document.querySelectorAll(".feature-card")[1];
-    expect(score?.querySelector("img")?.getAttribute("src")).toContain("commercial-range");
-    click(buttons?.[1]);
-    expect(score?.querySelector("img")?.getAttribute("src")).toContain("commercial-outcomes");
-    expect(score?.querySelector("figcaption")?.textContent).toMatch(/not guaranteed results.*Sample data/);
-    expect(score?.querySelector("picture source")?.getAttribute("srcset")).toContain("commercial-outcomes-mobile");
-    click(buttons?.[0]);
-    expect(score?.querySelector("img")?.getAttribute("src")).toContain("commercial-range");
-    expect(document.querySelectorAll(".feature-card")).toHaveLength(2);
+    const section = document.getElementById("use-cases");
+    expect(section?.querySelectorAll(".feature-card")).toHaveLength(2);
+    expect(section?.querySelector("picture, img, video")).toBeNull();
   });
 
   it("opens the selected full-size product view with accurate image dimensions", () => {
     mount();
-    click(document.getElementById("tab-1"));
+    click(document.getElementById("tab-2"));
     click(document.querySelector("#product-panel .workspace-expand"));
     const image = document.querySelector('[role="dialog"] img');
-    expect(image?.getAttribute("src")).toContain("companies-evidence-full");
+    expect(image?.getAttribute("src")).toContain("outreach-v2");
     expect(image?.getAttribute("width")).toBe("1440");
-    expect(image?.getAttribute("height")).toBe("1234");
-    expect(image?.getAttribute("alt")).toContain("research drawer");
+    expect(image?.getAttribute("height")).toBe("900");
+    expect(image?.getAttribute("alt")).toContain("message queue");
   });
 
   it("opens the request-demo dialog from the deep link", () => {
@@ -351,19 +339,15 @@ describe("AutoEvolve homepage interactions", () => {
     click(document.getElementById("tab-2"));
     expect(document.getElementById("product-panel")?.textContent).toContain("LinkedIn drafts are not sent by Outreach");
     expect(document.getElementById("product-panel")?.textContent).toContain("eligible approved email");
-    click(document.getElementById("tab-3"));
-    expect(document.getElementById("product-panel")?.textContent).toContain("Planning does not execute it");
-    expect(document.getElementById("product-panel")?.textContent).toContain("generation provenance");
-    expect(document.getElementById("record")?.textContent).toContain("a simulation is not a live send");
+    expect(document.getElementById("record")?.textContent).toContain("A simulation is not a live send.");
   });
 
   it("distinguishes measured performance, estimates and buyer verification", () => {
     mount();
     expect(document.querySelector(".feature-section")?.textContent).toContain("at least 10 recorded sends");
     expect(document.querySelector(".feature-section")?.textContent).toContain("not email verification");
-    click(document.querySelector('[aria-label="Score preview"] button:nth-child(2)'));
     expect(document.querySelectorAll(".feature-card")[1]?.textContent).toContain("Meetings are not estimated");
-    expect(document.querySelectorAll(".feature-card")[1]?.textContent).toContain("not guaranteed results");
+    expect(document.querySelectorAll(".feature-card")[1]?.textContent).toContain("Use recorded replies to measure performance");
   });
 
   it("lists the evidence-based FAQ without fabricated claims", () => {

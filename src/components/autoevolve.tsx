@@ -15,35 +15,15 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import home from "@/assets/current/home.webp";
-import homeMobile from "@/assets/current/home-mobile.webp";
-import commercialFull from "@/assets/current/commercial-icp-full.webp";
-import commercialDetail from "@/assets/current/commercial-icp.webp";
-import commercialMobile from "@/assets/current/commercial-icp-mobile.webp";
+import homepageVideo from "../../homepage.mp4";
+import commercialVideo from "../../commercial-video.mp4";
+import outreachVideo from "../../outreach-vid.mp4";
 import selectionDetail from "@/assets/current/commercial-selection.webp";
 import selectionMobile from "@/assets/current/commercial-selection-mobile.webp";
 import selectionFull from "@/assets/current/commercial-selection-full.webp";
-import companiesFull from "@/assets/current/companies-evidence-full.webp";
-import researchDetail from "@/assets/current/research-evidence.webp";
-import researchMobile from "@/assets/current/research-evidence-mobile.webp";
 import outreach from "@/assets/current/outreach-v2.webp";
 import outreachDetail from "@/assets/current/outreach-message.webp";
 import outreachMobile from "@/assets/current/outreach-message-mobile.webp";
-import replies from "@/assets/current/replies.webp";
-import replyDetail from "@/assets/current/outreach-replies.webp";
-import replyMobile from "@/assets/current/outreach-replies-mobile.webp";
-import workflows from "@/assets/current/workflows.webp";
-import workflowDetail from "@/assets/current/workflow-proposal.webp";
-import workflowMobile from "@/assets/current/workflow-proposal-mobile.webp";
-import buyerDetail from "@/assets/current/research-buyer.webp";
-import buyerMobile from "@/assets/current/research-buyer-mobile.webp";
-import rangeDetail from "@/assets/current/commercial-range.webp";
-import rangeMobile from "@/assets/current/commercial-range-mobile.webp";
-import outcomesDetail from "@/assets/current/commercial-outcomes.webp";
-import outcomesMobile from "@/assets/current/commercial-outcomes-mobile.webp";
-import governanceDetail from "@/assets/current/workflow-governance.webp";
-import governanceMobile from "@/assets/current/workflow-governance-mobile.webp";
-import { founderPhoto } from "@/assets/photography/founder-photo";
 
 type PreviewImage = { src: string; alt: string; width: number; height: number };
 type ProductVisual = { detail: PreviewImage; mobile: PreviewImage; full: PreviewImage; caption: string };
@@ -51,65 +31,17 @@ type ProductVisual = { detail: PreviewImage; mobile: PreviewImage; full: Preview
 const image = (src: string, alt: string, width: number, height: number): PreviewImage => ({ src, alt, width, height });
 const productVisual = (detail: PreviewImage, mobile: PreviewImage, full: PreviewImage, caption: string): ProductVisual => ({ detail, mobile, full, caption });
 
-const commercialVisual = productVisual(
-  image(commercialDetail, "Expanded Commercial workspace ICP profile showing company criteria, geographic fit and exclusions", 718, 573),
-  image(commercialMobile, "Mobile Commercial ICP profile with editable criteria and exclusions", 328, 719),
-  image(commercialFull, "AutoEvolve Commercial workspace with the expanded ICP profile and selection tabs", 1440, 1128),
-  "Commercial · Define targeting criteria, then narrow the account list.",
-);
 const selectionVisual = productVisual(
   image(selectionDetail, "Priority-account selection with ranked-candidate count, three selection passes and two of five sample accounts selected", 940, 611),
   image(selectionMobile, "Mobile priority selection indicator with two of five sample accounts selected", 294, 134),
   image(selectionFull, "Commercial workspace with ranked candidate selection and the five-account shortlist", 1440, 1446),
   "Commercial · Evaluate ranked candidates and select five priority accounts.",
 );
-const researchVisual = productVisual(
-  image(researchDetail, "Company research evidence with website and directory findings", 531, 504),
-  image(researchMobile, "Mobile company research view with website and directory findings", 361, 486),
-  image(companiesFull, "AutoEvolve Companies workspace with the selected company research drawer", 1440, 1234),
-  "Research · Source checks are evidence, not a guarantee of company fit.",
-);
 const outreachVisual = productVisual(
   image(outreachDetail, "AutoEvolve message review with selected outreach draft, recipient context and approval action", 904, 534),
   image(outreachMobile, "Mobile outreach message and approval controls", 356, 605),
   image(outreach, "AutoEvolve Outreach workspace with message queue and selected draft", 1440, 900),
   "Outreach · Approval and confirmed email sending are separate actions.",
-);
-const replyVisual = productVisual(
-  image(replyDetail, "Selected inbound email with original message and contact context", 904, 534),
-  image(replyMobile, "Mobile selected inbound email and response controls", 356, 619),
-  image(replies, "AutoEvolve Replies workspace with inbound message queue and contact context", 1440, 900),
-  "Replies · Review the original inbound email; eligible reply drafts open in Outreach.",
-);
-const workflowVisual = productVisual(
-  image(workflowDetail, "Validation plan summary showing the proposed problem, channel, success threshold and operating limits", 852, 289),
-  image(workflowMobile, "Mobile validation plan summary with the proposed problem, success threshold and limits", 358, 407),
-  image(workflows, "AutoEvolve Workflows workspace with the validation lifecycle and stored proposal", 1440, 900),
-  "Workflows · A saved proposal is not an executed experiment.",
-);
-const buyerVisual = productVisual(
-  image(buyerDetail, "Recommended buyer with role, supporting evidence and missing budget and email verification information", 754, 336),
-  image(buyerMobile, "Mobile primary contact recommendation with supporting evidence and missing information", 324, 514),
-  image(buyerDetail, "Recommended buyer and the evidence behind the contact mapping", 754, 336),
-  "Contact mapping · Buyer fit does not establish email verification or buying intent.",
-);
-const rangeVisual = productVisual(
-  image(rangeDetail, "Cold reply benchmark range of 2–5 percent and recorded sample reply rate of 4.8 percent", 560, 225),
-  image(rangeMobile, "Mobile cold reply benchmark range and recorded performance marker", 328, 217),
-  image(rangeDetail, "Benchmark band and sample recorded reply-rate marker", 560, 225),
-  "Scores · External benchmark range vs. recorded sample performance. Sources and coverage are available in Commercial.",
-);
-const outcomesVisual = productVisual(
-  image(outcomesDetail, "Expected outreach outcomes for 100 planned sends, estimated 2–5 replies, meetings not estimated", 1134, 220),
-  image(outcomesMobile, "Mobile expected outreach journey from planned sends to estimated replies; meetings not estimated", 328, 548),
-  image(outcomesDetail, "Sample planned outreach and estimated replies; no meeting benchmark available", 1134, 220),
-  "Scores · Estimated replies, not guaranteed results. Meetings are not estimated.",
-);
-const governanceVisual = productVisual(
-  image(governanceDetail, "Governance review with resolved simulation action, effective execution limits and approval not recorded", 802, 310),
-  image(governanceMobile, "Mobile governance review showing resolved action and operating limits", 324, 473),
-  image(governanceDetail, "Resolved execution scope and approval status", 802, 310),
-  "Governance · Sample simulation scope and limits; approval is not recorded.",
 );
 
 const screens = [
@@ -119,7 +51,10 @@ const screens = [
     title: "Choose your target accounts.",
     description: "Define a buyer hypothesis, review ranked companies and choose your priorities.",
     points: ["Define and refine your ideal customer profile", "Review a ranked run of up to 50 candidates", "Confirm five priority accounts after selection"],
-    visual: commercialVisual,
+    visual: {
+      src: commercialVideo, label: "Commercial workspace preview", width: 1920, height: 894,
+      caption: "Commercial · Define targeting criteria, then narrow the account list.",
+    },
   },
   {
     name: "Companies",
@@ -127,7 +62,10 @@ const screens = [
     title: "Research companies and identify buyers.",
     description: "Inspect company sources before choosing the people to approach.",
     points: ["Inspect website and directory findings", "Review primary and backup buyer recommendations", "Separate source evidence from fit and verification"],
-    visual: researchVisual,
+    visual: {
+      src: outreachVideo, label: "Company research preview", width: 1916, height: 894,
+      caption: "Research · Use source evidence to assess company fit.",
+    },
   },
   {
     name: "Outreach",
@@ -136,14 +74,6 @@ const screens = [
     description: "Prepare messages from recorded context. Review the draft before choosing to send.",
     points: ["Review email and LinkedIn drafts", "Send only eligible approved email via Outreach", "LinkedIn drafts are not sent by Outreach"],
     visual: outreachVisual,
-  },
-  {
-    name: "Workflows",
-    stages: "04 / Learn",
-    title: "Test your commercial hypothesis.",
-    description: "Generate a validation proposal from company context. Planning does not execute it.",
-    points: ["Inspect the hypothesis and success threshold", "Review evidence, unknowns and generation provenance", "Validate, approve and run as separate steps"],
-    visual: workflowVisual,
   },
 ];
 const selectionStory = {
@@ -156,7 +86,10 @@ const replyStory = {
   title: "Turn a reply into the next conversation.",
   description: "Read the original message in context and prepare your next response.",
   points: ["Keep the original inbound message visible", "Draft a reply when the latest inbound is eligible", "Offer meeting times for eligible contacts"],
-  visual: replyVisual,
+  visual: {
+    src: outreachVideo, label: "Reply inbox preview", width: 1916, height: 894,
+    caption: "Replies · Review the original inbound email; eligible reply drafts open in Outreach.",
+  },
 };
 
 /** Real responsive product crops; no simulated product UI or external image request. */
@@ -179,26 +112,21 @@ const productLinks = [
   { title: "Commercial", description: "Define your market and ideal customer.", icon: Target, tab: 0 },
   { title: "Research & Contacts", description: "Find companies and the right people.", icon: Users, tab: 1 },
   { title: "Outreach & Replies", description: "Prepare outreach and manage conversations.", icon: Send, tab: 2 },
-  { title: "Workflows & Scores", description: "Validate your approach and review results.", icon: Workflow, tab: 3 },
 ];
 const featureDetails = [
   {
     name: "Buyer mapping",
-    icon: Users,
-    kind: "buyer",
     title: "Know why a contact is recommended.",
     description: "Review role fit, supporting reasons and missing information. A buyer recommendation is not email verification.",
-    visual: buyerVisual,
+    detail: "Role and seniority can suggest who to approach. Budget, buying intent and email verification may still be unknown.",
     tab: 1,
     link: "Explore research & contacts",
   },
   {
     name: "Scores & benchmarks",
-    icon: Target,
-    kind: "scores",
     title: "Put your reply rate in context.",
     description: "Compare recorded reply rates with external ranges when available. A comparison needs at least 10 recorded sends; estimates are not results.",
-    visual: rangeVisual,
+    detail: "Reply estimates help you plan outreach. Use recorded replies to measure performance. Meetings are not estimated.",
     tab: 0,
     link: "Explore Commercial",
   },
@@ -236,8 +164,6 @@ export function AutoEvolveWebsite() {
   const [imageOpen, setImageOpen] = useState<PreviewImage | null>(null);
   const [outreachView, setOutreachView] = useState<"draft" | "reply">("draft");
   const [commercialView, setCommercialView] = useState<"criteria" | "selection">("criteria");
-  const [controlStage, setControlStage] = useState(2);
-  const [scoreView, setScoreView] = useState<"range" | "outcomes">("range");
   const imageTriggerRef = useRef<HTMLElement | null>(null);
   const [activeSection, setActiveSection] = useState("");
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -245,12 +171,7 @@ export function AutoEvolveWebsite() {
   const screen = screens[activeScreen] ?? screens[0]!;
   const ProductIcon = productLinks[activeScreen]?.icon ?? Target;
   const story = activeScreen === 0 && commercialView === "selection" ? selectionStory : activeScreen === 2 && outreachView === "reply" ? replyStory : screen;
-  const controlViews = [
-    { label: "Evidence", visual: researchVisual },
-    { label: "Preparation", visual: outreachVisual },
-    { label: "Authorization", visual: governanceVisual },
-  ];
-  const controlVisual = controlViews[controlStage]!.visual;
+  const workspaceVisual = story.visual;
   function openImage(preview: PreviewImage) {
     imageTriggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setImageOpen(preview);
@@ -493,32 +414,19 @@ export function AutoEvolveWebsite() {
               <div className="hero-product-stage">
                 <figure className="specimen">
                   <div className="specimen-frame">
-                    <picture>
-                      <source media="(max-width: 600px)" srcSet={homeMobile} width={390} height={844} />
-                      <img
-                        src={home}
-                        alt="AutoEvolve Home workspace with next action, outbound overview and workflow progress"
-                        width={1440}
-                        height={900}
-                        fetchPriority="high"
-                        decoding="async"
-                      />
-                    </picture>
+                    <video
+                      src={homepageVideo}
+                      aria-label="AutoEvolve Home workspace preview"
+                      width={1920}
+                      height={896}
+                      controls
+                      playsInline
+                      preload="metadata"
+                    />
                   </div>
                   <figcaption className="specimen-caption">
                     <span>Home · Product preview, sample data</span>
-                    <div className="specimen-actions">
-                      <a href="#workspace">Explore product views</a>
-                      <Button
-                        variant="heroOutline"
-                        className="specimen-expand"
-                        title="Open the Home view full size"
-                        aria-label="Open the Home view full size"
-                        onClick={() => openImage(window.matchMedia?.("(max-width: 600px)").matches ? image(homeMobile, "AutoEvolve Home, mobile workspace with next action and outbound metrics", 390, 844) : image(home, "AutoEvolve Home workspace with next action and outbound metrics", 1440, 900))}
-                      >
-                        <Maximize2 size={16} aria-hidden="true" /> Open full size
-                      </Button>
-                    </div>
+                    <a href="#workspace">Explore product views</a>
                   </figcaption>
                 </figure>
               </div>
@@ -533,7 +441,7 @@ export function AutoEvolveWebsite() {
                 From your ideal customer to your next sales conversation.
               </h2>
               <p className="section-intro">
-                Explore the four steps of your outbound workflow, from targeting to testing your approach.
+                Explore targeting, company research and outreach.
               </p>
             </div>
             <div className="product-tabs" id="workspace" role="tablist" aria-label="Product views">
@@ -597,13 +505,29 @@ export function AutoEvolveWebsite() {
               </div>
               <figure className="workspace-visual">
                 <div className="workspace-specimen" data-view={screen.name.toLowerCase()}>
-                  <ProductPicture key={story.visual.detail.src} visual={story.visual} />
+                  {"src" in workspaceVisual ? (
+                    <video
+                      key={workspaceVisual.label}
+                      className="workspace-video"
+                      src={workspaceVisual.src}
+                      aria-label={workspaceVisual.label}
+                      width={workspaceVisual.width}
+                      height={workspaceVisual.height}
+                      controls
+                      playsInline
+                      preload="metadata"
+                    />
+                  ) : (
+                    <ProductPicture key={workspaceVisual.detail.src} visual={workspaceVisual} />
+                  )}
                 </div>
                 <figcaption className="workspace-caption">
-                  <span>{story.visual.caption}<small>Product preview · Sample data</small></span>
-                  <Button variant="heroOutline" className="workspace-expand" onClick={() => openVisual(story.visual)}>
-                    <Maximize2 aria-hidden="true" /> Open full size
-                  </Button>
+                  <span>{workspaceVisual.caption}<small>Product preview · Sample data</small></span>
+                  {"detail" in workspaceVisual && (
+                    <Button variant="heroOutline" className="workspace-expand" onClick={() => openVisual(workspaceVisual)}>
+                      <Maximize2 aria-hidden="true" /> Open full size
+                    </Button>
+                  )}
                 </figcaption>
               </figure>
             </div>
@@ -614,48 +538,47 @@ export function AutoEvolveWebsite() {
           <div className="container">
             <div className="section-head"><h2 id="use-cases-title" className="section-title">Choose the right buyer. Measure the response.</h2><p className="section-intro">Review the evidence behind buyer recommendations and distinguish measured performance from estimates.</p></div>
             <div className="feature-grid">
-              {featureDetails.map((item) => {
-                const isScores = item.kind === "scores";
-                const visual = isScores && scoreView === "outcomes" ? outcomesVisual : item.visual;
-                return <article className="feature-card" key={item.name}>
+              {featureDetails.map((item) => (
+                <article className="feature-card" key={item.name}>
                   <div className="feature-copy">
-                    <p className="feature-label visual-kicker"><item.icon size={20} aria-hidden="true" />{item.name}</p><h3>{item.title}</h3><p>{item.description}</p>
-                    {isScores && <div className="preview-options" role="group" aria-label="Score preview">
-                      <button type="button" aria-pressed={scoreView === "range"} onClick={() => setScoreView("range")}>Market range</button>
-                      <button type="button" aria-pressed={scoreView === "outcomes"} onClick={() => setScoreView("outcomes")}>Expected replies</button>
-                    </div>}
-                    <Button variant="heroOutline" className="feature-link product-action" asChild>
-                      <a href="#workspace" onClick={() => selectProduct(item.tab)}>{item.link} <ArrowRight size={16} aria-hidden="true" /></a>
-                    </Button>
+                    <p className="feature-label">{item.name}</p>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                    <p>{item.detail}</p>
                   </div>
-                  <figure className="feature-figure">
-                    <div className="feature-image" data-feature={item.kind}><ProductPicture key={visual.detail.src} visual={visual} /></div>
-                    <figcaption className="feature-caption">
-                      <span>{visual.caption} Sample data.</span>
-                      <Button variant="heroOutline" className="workspace-expand" onClick={() => openVisual(visual)} aria-label={`Open ${item.name} full size`}><Maximize2 size={15} aria-hidden="true" /> Open full size</Button>
-                    </figcaption>
-                  </figure>
-                </article>;
-              })}
+                  <Button variant="heroOutline" className="feature-link product-action" asChild>
+                    <a href="#workspace" onClick={() => selectProduct(item.tab)}>{item.link}</a>
+                  </Button>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
         <section className="section control-section" id="record" tabIndex={-1} aria-labelledby="record-title">
           <div className="container control-grid">
-            <div className="control-copy"><p className="visual-kicker control-kicker"><ShieldCheck size={20} aria-hidden="true" />Founder control</p><h2 id="record-title" className="section-title">AI prepares the work.<br />You stay in control.</h2><p className="section-intro">AI assists with drafts and validation proposals. Review the available evidence and decide what to authorize.</p>
-              <ul className="control-list"><li><div><strong>Know what is established</strong><p>Inspect source checks and missing information. Saved plans separate known facts, assumptions and unknowns.</p></div></li><li><div><strong>Choose when to communicate</strong><p>Approving a draft does not send it. Eligible approved email requires a separate send action.</p></div></li><li><div><strong>Review the execution boundary</strong><p>Review plan provenance and resolved limits. Validate, approve, then explicitly run; a simulation is not a live send.</p></div></li></ul>
+            <div className="control-copy">
+              <p className="control-kicker">Founder control</p>
+              <h2 id="record-title" className="section-title">AI prepares the work. You stay in control.</h2>
+              <p className="section-intro">AI assists with drafts and validation proposals. Review the available evidence and decide what to authorize.</p>
               <Button variant="heroOutline" className="product-action control-action" asChild>
-                <a href="#workspace" onClick={() => selectProduct(3)}>Explore validation plans <ArrowRight size={16} aria-hidden="true" /></a>
+                <a href="#workspace" onClick={() => selectProduct(2)}>Explore outreach</a>
               </Button>
             </div>
-            <figure className="control-visual">
-              {founderPhoto ? <><img src={founderPhoto.src} alt={founderPhoto.alt} loading="lazy" decoding="async" className="founder-photo" /><figcaption>Photo by <a href={founderPhoto.source} target="_blank" rel="noreferrer">{founderPhoto.photographer} on Pexels</a></figcaption></> : <><div className="control-options" role="group" aria-label="Founder control preview">
-                {controlViews.map((view, index) => <button key={view.label} type="button" aria-pressed={controlStage === index} onClick={() => setControlStage(index)}>{view.label}</button>)}
-              </div>
-              <div className="control-image"><ProductPicture key={controlVisual.detail.src} visual={controlVisual} /></div>
-              <figcaption aria-live="polite">{controlVisual.caption} Sample data. <Button variant="heroOutline" className="control-expand" onClick={() => openVisual(controlVisual)}><Maximize2 size={16} aria-hidden="true" /> Open full size</Button></figcaption></>}
-            </figure>
+            <ul className="control-list">
+              <li>
+                <h3>Know what is established</h3>
+                <p>Inspect source checks and missing information. Saved plans separate known facts, assumptions and unknowns.</p>
+              </li>
+              <li>
+                <h3>Choose when to communicate</h3>
+                <p>Approve the draft first. Sending an eligible approved email requires a separate action.</p>
+              </li>
+              <li>
+                <h3>Review the execution boundary</h3>
+                <p>Review plan provenance and resolved limits. Validate, approve, then explicitly run. A simulation is not a live send.</p>
+              </li>
+            </ul>
           </div>
         </section>
 
